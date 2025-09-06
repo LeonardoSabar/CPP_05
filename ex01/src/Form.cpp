@@ -1,5 +1,5 @@
-#include "Form.hpp"
-#include "Bureaucrat.hpp"
+#include "../include/Bureaucrat.hpp"
+#include "../include/Form.hpp"
 
 Form::Form() : _name("Unknown"), _isSigned(false), _gradeSign(150), _gradeExecute(150) {}
 
@@ -15,7 +15,7 @@ Form::Form(const Form& other)
 
 Form& Form::operator=(const Form& other) {
     if (this != &other) {
-        _isSigned = other._isSigned; // demais são const
+        _isSigned = other._isSigned;
     }
     return *this;
 }

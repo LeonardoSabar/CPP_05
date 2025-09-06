@@ -1,6 +1,9 @@
 #include "ShrubberyCreationForm.hpp"
 #include "Bureaucrat.hpp"
 
+ShrubberyCreationForm::ShrubberyCreationForm()
+: AForm("ShrubberyCreation", 145, 137), _target("unknown") {}
+
 ShrubberyCreationForm::ShrubberyCreationForm(std::string target)
 : AForm("ShrubberyCreation", 145, 137), _target(target) {}
 

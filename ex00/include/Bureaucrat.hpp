@@ -17,11 +17,10 @@
 
 class Bureaucrat {
 private:
-    const std::string _name;  
+    const std::string _name;
     int _grade;
 
 public:
-    // --- Exceções aninhadas ---
     class GradeTooHighException : public std::exception {
     public:
         const char* what() const throw() {
@@ -36,23 +35,19 @@ public:
         }
     };
 
-    // --- Forma Canônica Ortodoxa ---
-    Bureaucrat();                                 // construtor padrão
-    Bureaucrat(const std::string& name, int grade); // construtor parametrizado
-    Bureaucrat(const Bureaucrat& other);          // construtor de cópia
-    Bureaucrat& operator=(const Bureaucrat& other); // operador de atribuição
-    ~Bureaucrat();                                // destrutor
+    Bureaucrat();
+    Bureaucrat(const std::string& name, int grade);
+    Bureaucrat(const Bureaucrat& other);
+    Bureaucrat& operator=(const Bureaucrat& other);
+    ~Bureaucrat();
 
-    // --- Getters ---
     const std::string& getName() const;
     int getGrade() const;
 
-    // --- Métodos para manipulação de grade ---
     void incrementGrade();
     void decrementGrade();
 };
 
-// --- Sobrecarga do operador de saída ---
 std::ostream& operator<<(std::ostream& os, const Bureaucrat& bur);
 
 #endif

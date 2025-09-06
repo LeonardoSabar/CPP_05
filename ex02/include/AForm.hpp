@@ -15,7 +15,6 @@ private:
     const int _gradeExecute;
 
 public:
-    // Exceções
     class GradeTooHighException : public std::exception {
     public:
         const char* what() const throw() { return "Form: grade too high"; }
@@ -41,7 +40,6 @@ public:
 
     void beSigned(Bureaucrat const& bureaucrat);
 
-    // método abstrato
     virtual void execute(Bureaucrat const& executor) const = 0;
 };
 

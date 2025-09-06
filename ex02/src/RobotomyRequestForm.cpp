@@ -2,6 +2,9 @@
 #include "Bureaucrat.hpp"
 #include <iostream>
 
+RobotomyRequestForm::RobotomyRequestForm()
+: AForm("RobotomyRequest", 72, 45), _target("unknown") {}
+
 RobotomyRequestForm::RobotomyRequestForm(std::string target)
 : AForm("RobotomyRequest", 72, 45), _target(target) {}
 

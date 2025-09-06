@@ -13,13 +13,28 @@ AForm* Intern::makeForm(const std::string& formName, const std::string& target) 
     };
 
     AForm* form = NULL;
-    if (formName == names[0])
-        form = new ShrubberyCreationForm(target);
-    else if (formName == names[1])
-        form = new RobotomyRequestForm(target);
-    else if (formName == names[2])
-        form = new PresidentialPardonForm(target);
-    else
+
+    for (int i = 0; i < 3; ++i) {
+        if (formName == names[i]) {
+            switch (i) {
+                case 0:
+                    form = new ShrubberyCreationForm(target);
+                    break;
+                case 1:
+                    form = new RobotomyRequestForm(target);
+                    break;
+                case 2:
+                    form = new PresidentialPardonForm(target);
+                    break;
+                default:
+                    form = NULL;
+                    break;
+            }
+            break;
+        }
+    }
+
+    if (form == NULL)
         throw UnknownFormException();
 
     std::cout << "Intern creates " << form->getName() << std::endl;
